@@ -17,7 +17,7 @@ VAR         : 'var' ;
 PRINT       : 'print' ;
 
 // Literals
-INT         : '0' | [1-9] [0-9]* ;
+INT         : '0' | [1-9] [0-9]*;
 BOOL        : 'true' | 'false' ;
 NULL        : 'null' ;
 
@@ -66,7 +66,7 @@ printStatement : PRINT expr SEMI;
 expr: expr op=( MUL | DIV | MOD) expr #MulDivMod
     | expr op=( ADD | SUB ) expr       #AddSub
     | expr op=( LT | LE | GT | GE | EQ) expr #Comparison
-    | FUNCTION '(' (ID (',' ID)*)? ')' '{' expr '}' #Function
+    | FUNCTION '(' (ID (',' ID)*)? ')' '{' statement* '}' #Function
     | ID '(' (expr (',' expr)*)? ')'                #FunctionApplication
     | VAR ID ASSIGN expr                            #VariableDeclaration
     | ID                                            #VariableReference
