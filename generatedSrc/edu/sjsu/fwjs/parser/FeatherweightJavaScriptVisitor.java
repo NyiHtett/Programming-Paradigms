@@ -17,47 +17,74 @@ public interface FeatherweightJavaScriptVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitProg(FeatherweightJavaScriptParser.ProgContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code ExpressionStatement}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#statement}.
+	 * Visit a parse tree produced by the {@code bareExpr}
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitExpressionStatement(FeatherweightJavaScriptParser.ExpressionStatementContext ctx);
+	T visitBareExpr(FeatherweightJavaScriptParser.BareExprContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code IfThenElse}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#statement}.
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitIfThenElse(FeatherweightJavaScriptParser.IfThenElseContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code IfThen}
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIfThen(FeatherweightJavaScriptParser.IfThenContext ctx);
+	/**
 	 * Visit a parse tree produced by the {@code While}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#statement}.
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitWhile(FeatherweightJavaScriptParser.WhileContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code Print}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#statement}.
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitPrint(FeatherweightJavaScriptParser.PrintContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code Block}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#statement}.
+	 * Visit a parse tree produced by the {@code blockStat}
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitBlock(FeatherweightJavaScriptParser.BlockContext ctx);
+	T visitBlockStat(FeatherweightJavaScriptParser.BlockStatContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code EmptyStatement}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#statement}.
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#stat}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitEmptyStatement(FeatherweightJavaScriptParser.EmptyStatementContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code fullBlock}
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#block}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFullBlock(FeatherweightJavaScriptParser.FullBlockContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code simpBlock}
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#block}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSimpBlock(FeatherweightJavaScriptParser.SimpBlockContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link FeatherweightJavaScriptParser#ifThenElseStatement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIfThenElseStatement(FeatherweightJavaScriptParser.IfThenElseStatementContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link FeatherweightJavaScriptParser#ifStatement}.
 	 * @param ctx the parse tree
@@ -84,19 +111,19 @@ public interface FeatherweightJavaScriptVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitAssignment(FeatherweightJavaScriptParser.AssignmentContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code ParenthesizedExpression}
-	 * labeled alternative in {@link FeatherweightJavaScriptParser#expr}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitParenthesizedExpression(FeatherweightJavaScriptParser.ParenthesizedExpressionContext ctx);
-	/**
 	 * Visit a parse tree produced by the {@code Function}
 	 * labeled alternative in {@link FeatherweightJavaScriptParser#expr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitFunction(FeatherweightJavaScriptParser.FunctionContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code parens}
+	 * labeled alternative in {@link FeatherweightJavaScriptParser#expr}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParens(FeatherweightJavaScriptParser.ParensContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code MulDivMod}
 	 * labeled alternative in {@link FeatherweightJavaScriptParser#expr}.
@@ -154,10 +181,10 @@ public interface FeatherweightJavaScriptVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNullLiteral(FeatherweightJavaScriptParser.NullLiteralContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code IntegerLiteral}
+	 * Visit a parse tree produced by the {@code int}
 	 * labeled alternative in {@link FeatherweightJavaScriptParser#expr}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitIntegerLiteral(FeatherweightJavaScriptParser.IntegerLiteralContext ctx);
+	T visitInt(FeatherweightJavaScriptParser.IntContext ctx);
 }

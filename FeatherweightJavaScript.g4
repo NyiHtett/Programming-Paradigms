@@ -46,19 +46,25 @@ WS            : [ \t]+ -> skip ;
 
 // PART 2: PARSER RULES
 /** starting rules **/
-prog: statement+ ;
+prog: stat+ ;
 
- statement:  expr SEMI         #ExpressionStatement
-    | ifStatement              #IfThenElse
+ stat:  expr SEMI         #bareExpr
+    | IF '(' expr ')' block ELSE block      #IfThenElse
+    | IF '(' expr ')' block       #IfThen
     | whileStatement           #While
     | printStatement           #Print
-    | '{' statement* '}'       #Block
+    | '{' stat* '}'                #blockStat
     | SEMI                     #EmptyStatement
     ;
+    
+ block: '{' stat* '}'   #fullBlock
+    | stat              #simpBlock
+    ;
 
-ifStatement : IF '(' expr ')' statement (ELSE statement)? ;
+ifThenElseStatement : IF '(' expr ')' block (ELSE block)? ;
+ifStatement : IF '(' expr ')' block ;
 
-whileStatement : WHILE '(' expr ')' statement;
+whileStatement : WHILE '(' expr ')' stat;
 
 printStatement : PRINT expr SEMI;
 
@@ -66,13 +72,13 @@ printStatement : PRINT expr SEMI;
 expr: expr op=( MUL | DIV | MOD) expr #MulDivMod
     | expr op=( ADD | SUB ) expr       #AddSub
     | expr op=( LT | LE | GT | GE | EQ) expr #Comparison
-    | FUNCTION '(' (ID (',' ID)*)? ')' '{' statement* '}' #Function
+    | FUNCTION '(' (ID (',' ID)*)? ')' '{' stat* '}' #Function
     | ID '(' (expr (',' expr)*)? ')'                #FunctionApplication
     | VAR ID ASSIGN expr                            #VariableDeclaration
     | ID                                            #VariableReference
     | ID ASSIGN expr                                #Assignment
-    | INT                                           #IntegerLiteral
+    | INT                                           #int
     | BOOL                                          #BoolLiteral
     | NULL                                          #NullLiteral
-    | '(' expr ')'                                  #ParenthesizedExpression
+    | '(' expr ')'                                  #parens
     ;

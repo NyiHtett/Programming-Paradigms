@@ -75,4 +75,30 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
     public Expression visitSimpBlock(FeatherweightJavaScriptParser.SimpBlockContext ctx) {
         return visit(ctx.stat());
     }
+
+    // ===== TODO: remaining visitor methods =====
+
+    // 1. visitBoolLiteral (Nyi)
+
+    // 2. visitNullLiteral (Hannah)
+
+    // 3. visitVariableReference (Nyi)
+
+    // 4. visitVariableDeclaration (Hannah)
+
+    // 5. visitAssignment (Nyi)
+
+    // 6. visitMulDivMod (Nyi)
+
+    // 7. visitAddSub (Hannah)
+
+    // 8. visitComparison (Hannah)
+
+    // 9. visitPrint (Nyi)
+
+    // 10. visitWhile (Hannah)
+
+    // 11. visitFunction (Nyi)
+
+    // 12. visitFunctionApplication (Hannah)
 }
