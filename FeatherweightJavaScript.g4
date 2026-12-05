@@ -64,7 +64,7 @@ prog: stat+ ;
 ifThenElseStatement : IF '(' expr ')' block (ELSE block)? ;
 ifStatement : IF '(' expr ')' block ;
 
-whileStatement : WHILE '(' expr ')' stat;
+whileStatement : WHILE '(' expr ')' block;
 
 printStatement : PRINT expr SEMI;
 

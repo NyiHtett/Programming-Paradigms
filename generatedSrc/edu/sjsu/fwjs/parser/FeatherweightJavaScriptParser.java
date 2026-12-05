@@ -578,8 +578,8 @@ public class FeatherweightJavaScriptParser extends Parser {
 		public ExprContext expr() {
 			return getRuleContext(ExprContext.class,0);
 		}
-		public StatContext stat() {
-			return getRuleContext(StatContext.class,0);
+		public BlockContext block() {
+			return getRuleContext(BlockContext.class,0);
 		}
 		public WhileStatementContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -607,7 +607,7 @@ public class FeatherweightJavaScriptParser extends Parser {
 			setState(80);
 			match(T__1);
 			setState(81);
-			stat();
+			block();
 			}
 		}
 		catch (RecognitionException re) {
@@ -1172,7 +1172,7 @@ public class FeatherweightJavaScriptParser extends Parser {
 		"?\7\6\2\2=?\5\4\3\2>\65\3\2\2\2>=\3\2\2\2?\7\3\2\2\2@A\7\b\2\2AB\7\3\2"+
 		"\2BC\5\20\t\2CD\7\4\2\2DG\5\6\4\2EF\7\t\2\2FH\5\6\4\2GE\3\2\2\2GH\3\2"+
 		"\2\2H\t\3\2\2\2IJ\7\b\2\2JK\7\3\2\2KL\5\20\t\2LM\7\4\2\2MN\5\6\4\2N\13"+
-		"\3\2\2\2OP\7\n\2\2PQ\7\3\2\2QR\5\20\t\2RS\7\4\2\2ST\5\4\3\2T\r\3\2\2\2"+
+		"\3\2\2\2OP\7\n\2\2PQ\7\3\2\2QR\5\20\t\2RS\7\4\2\2ST\5\6\4\2T\r\3\2\2\2"+
 		"UV\7\r\2\2VW\5\20\t\2WX\7\34\2\2X\17\3\2\2\2YZ\b\t\1\2Z[\7\13\2\2[d\7"+
 		"\3\2\2\\a\7\35\2\2]^\7\7\2\2^`\7\35\2\2_]\3\2\2\2`c\3\2\2\2a_\3\2\2\2"+
 		"ab\3\2\2\2be\3\2\2\2ca\3\2\2\2d\\\3\2\2\2de\3\2\2\2ef\3\2\2\2fg\7\4\2"+
