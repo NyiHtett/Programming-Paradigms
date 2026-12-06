@@ -1,6 +1,5 @@
 package edu.sjsu.fwjs;
 
-import java.lang.classfile.Opcode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -85,6 +84,13 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
      */
 
     // 1. visitBoolLiteral (Nyi)
+     /**
+     * Turns a true/false literal into an expression.
+     * Grammar: BOOL
+     *
+     * @param ctx the bool literal
+     * @return a ValueExpr holding a BoolVal
+     */
     @Override
     public Expression visitBoolLiteral(FeatherweightJavaScriptParser.BoolLiteralContext ctx) {
         boolean val = Boolean.valueOf(ctx.BOOL().getText());
@@ -93,15 +99,28 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
     
 
     // 2. visitNullLiteral (Hannah)
-    // wrong implementation on accident, please fix
-    // @Override
-    // public Expression visitNullLiteral(FeatherweightJavaScriptParser.NullLiteralContext ctx) {
-    //     String val = Boolean.valueOf(ctx.NULL().getText());
-    //     return new ValueExpr(new NullVal(val));
-    // }
+    /**
+     * Turns null into an expression.
+     * Grammar: NULL
+     *
+     * @param ctx the null literal
+     * @return a ValueExpr holding a NullVal
+     */
+    @Override
+    public Expression visitNullLiteral(FeatherweightJavaScriptParser.NullLiteralContext ctx) {
+        String val = ctx.NULL().getText();
+        return new ValueExpr(new NullVal());
+    }
 
 
     // 3. visitVariableReference (Nyi)
+    /**
+     * Makes an expression that looks up a variable by name.
+     * Grammar: ID
+     *
+     * @param ctx the variable name node
+     * @return a VarExpr for that variable
+     */
     @Override 
     public Expression visitVariableReference(FeatherweightJavaScriptParser.VariableReferenceContext ctx) {
         String var = ctx.ID().getText();
@@ -109,8 +128,28 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
     }
 
     // 4. visitVariableDeclaration (Hannah)
+    /**
+     * Declares a new variable in the local scope (var x = expr).
+     * Grammar: VAR ID ASSIGN expr
+     *
+     * @param ctx the var declaration node
+     * @return a VarDeclExpr with the name and value
+     */
+    @Override 
+    public Expression visitVariableDeclaration(FeatherweightJavaScriptParser.VariableDeclarationContext ctx) {
+        String var = ctx.ID().getText();
+        Expression exp = visit(ctx.expr());
+        return new VarDeclExpr(var, exp);
+    }
 
     // 5. visitAssignment (Nyi)
+    /**
+     * Updates an existing variable (x = expr).
+     * Grammar: ID ASSIGN expr
+     *
+     * @param ctx the assignment node
+     * @return an AssignExpr with the name and new value
+     */
     @Override 
     public Expression visitAssignment(FeatherweightJavaScriptParser.AssignmentContext ctx) {
         String var = ctx.ID().getText();
@@ -120,6 +159,14 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
     }
 
     // 6. visitMulDivMod (Nyi)
+     /**
+     * Handles *, / and %.
+     * Grammar: MUL DIV MOD expr
+     *
+     * @param ctx the operation node
+     * @return a BinOpExpr with the right op and both sides
+     * @throws RuntimeException if the operator isn't *, / or %
+     */
     @Override 
     public Expression visitMulDivMod(FeatherweightJavaScriptParser.MulDivModContext ctx) {
         Expression first = visit(ctx.expr(0));
@@ -142,18 +189,105 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
     }
 
     // 7. visitAddSub (Hannah)
+    /**
+     * Handles + and -.
+     * Grammar: ADD SUB expr
+     *
+     * @param ctx the operation node
+     * @return a BinOpExpr with the right op and both sides
+     * @throws RuntimeException if the operator isn't + or -
+     */
+    @Override 
+    public Expression visitAddSub(FeatherweightJavaScriptParser.AddSubContext ctx) {
+         Expression first = visit(ctx.expr(0));
+        Expression second = visit(ctx.expr(1));
+        Op op;
+        switch (ctx.op.getType()) {
+            case FeatherweightJavaScriptParser.ADD:
+                op = Op.ADD; 
+                break;
+            case FeatherweightJavaScriptParser.SUB:
+                op = Op.SUBTRACT; 
+                break;
+            default:
+                throw new RuntimeException("Unexpected operator: " + ctx.op.getText());
+        }
+        return new BinOpExpr(op, first, second);
+    }
 
     // 8. visitComparison (Hannah)
+    /**
+     * Handles <, <=, >, >= and ==.
+     * Grammar: LT LE GT GE EQ expr
+     *
+     * @param ctx the comparison node
+     * @return a BinOpExpr with the right op and both sides
+     * @throws RuntimeException if the operator isn't a comparison
+     */
+    @Override 
+    public Expression visitComparison(FeatherweightJavaScriptParser.ComparisonContext ctx) {
+         Expression first = visit(ctx.expr(0));
+        Expression second = visit(ctx.expr(1));
+        Op op;
+        switch (ctx.op.getType()) {
+            case FeatherweightJavaScriptParser.LT:
+                op = Op.LT; 
+                break;
+            case FeatherweightJavaScriptParser.LE:
+                op = Op.LE; 
+                break;
+            case FeatherweightJavaScriptParser.GT:
+                op = Op.GT;
+                break;
+             case FeatherweightJavaScriptParser.GE:
+                op = Op.GE;
+                break;
+             case FeatherweightJavaScriptParser.EQ:
+                op = Op.EQ; 
+                break;
+            default:
+                throw new RuntimeException("Unexpected operator: " + ctx.op.getText());
+        }
+        return new BinOpExpr(op, first, second);
+    }
 
     // 9. visitPrint (Nyi)
+    /**
+     * Makes a print expression (print expr;)
+     * Grammar: printStatement
+     *
+     * @param ctx the print statement node
+     * @return a PrintExpr wrapping the thing to print
+     */
     @Override 
     public Expression visitPrint(FeatherweightJavaScriptParser.PrintContext ctx) {
         return new PrintExpr(visit(ctx.printStatement().expr()));
     }
 
     // 10. visitWhile (Hannah)
+    /**
+     * Makes a while loop with a condition and body
+     * Grammar: whileStatement
+     *
+     * @param ctx the while statement node
+     * @return a WhileExpr with the condition and body
+     */
+    @Override 
+    public Expression visitWhile(FeatherweightJavaScriptParser.WhileContext ctx) {
+        Expression cond = visit(ctx.whileStatement().expr());
+        Expression body = visit(ctx.whileStatement().block());
+        return new WhileExpr(cond, body);
+    }
 
     // 11. visitFunction (Nyi)
+    /**
+     * Makes a function declaration which evaluates to a closure.
+     * Grabs the param names, then joins the body statements into one expression
+     * Grammar: FUNCTION (params) {stat*}
+     *
+     * @param ctx the function declaration node
+     * @return a FunctionDeclExpr with the params and body
+     */
     @Override 
     public Expression visitFunction(FeatherweightJavaScriptParser.FunctionContext ctx) {
         /**
@@ -175,4 +309,22 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
     }
 
     // 12. visitFunctionApplication (Hannah)
+    /**
+     * Makes a function call. Looks up the function by name
+     * and builds each argument.
+     * Grammar: ID (args)
+     *
+     * @param ctx the function call node
+     * @return a FunctionAppExpr with the function and its args
+     */
+    @Override 
+    public Expression visitFunctionApplication(FeatherweightJavaScriptParser.FunctionApplicationContext ctx) {
+        Expression func = new VarExpr(ctx.ID().getText());
+        List<Expression> args = new ArrayList<Expression>();
+        for (int i=0; i<ctx.expr().size(); i++) {
+            Expression exp = visit(ctx.expr(i));
+            args.add(exp);
+        }
+        return new FunctionAppExpr(func, args);
+    }
 }
