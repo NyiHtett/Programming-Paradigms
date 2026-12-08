@@ -108,7 +108,6 @@ public class ExpressionBuilderVisitor extends FeatherweightJavaScriptBaseVisitor
      */
     @Override
     public Expression visitNullLiteral(FeatherweightJavaScriptParser.NullLiteralContext ctx) {
-        String val = ctx.NULL().getText();
         return new ValueExpr(new NullVal());
     }
 

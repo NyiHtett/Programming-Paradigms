@@ -81,6 +81,11 @@ class BinOpExpr implements Expression {
         Value v1 = e1.evaluate(env);
         Value v2 = e2.evaluate(env);
 
+        // == works on any values (e.g. checking if a list is null)
+        if (op == Op.EQ) {
+            return new BoolVal(v1.equals(v2));
+        }
+
         // only numbers are supported, so reject anything that isn't an IntVal
         if (!(v1 instanceof IntVal) || !(v2 instanceof IntVal)) {
             throw new RuntimeException("Binary operators expect numbers");
@@ -132,8 +137,11 @@ class IfExpr implements Expression {
         // evaluate only the branch that was chosen and return its value
         if (((BoolVal) v).toBoolean()) {
             return thn.evaluate(env);
-        } else {
+        } else if (els != null) {
             return els.evaluate(env);
+        } else {
+            // no else branch: evaluate to null
+            return new NullVal();
         }
     }
 }
